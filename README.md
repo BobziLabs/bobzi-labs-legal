@@ -1,38 +1,41 @@
-# Bobzi Labs legal pages
+# Bobzi Labs legacy legal redirects
 
-These are public privacy policies and account deletion pages for games by Bobzi Labs. They are
-published with GitHub Pages from the `main` branch, at the repository root.
+This repository is retained **exclusively for backward compatibility** with older
+RicoBlast (formerly Pocket Ricochet) versions and existing public links.
+The current legal pages are maintained on the official [Bobzi Labs website](https://bobzilabs.com/).
+Do not add new policies or games here.
 
-| Page | URL |
+GitHub Pages remains enabled, publishing the repository root from `main`.
+**Do not delete this repository, disable Pages, or remove the existing public paths.**
+
+| Preserved GitHub Pages path | Official destination |
 | --- | --- |
-| Home | https://bobzilabs.github.io/bobzi-labs-legal/ |
-| RicoBlast privacy policy | https://bobzilabs.github.io/bobzi-labs-legal/ricoblast/privacy/ |
-| RicoBlast account deletion | https://bobzilabs.github.io/bobzi-labs-legal/ricoblast/account-deletion/ |
+| [`ricoblast/privacy/`](https://bobzilabs.github.io/bobzi-labs-legal/ricoblast/privacy/) | [Privacy Policy](https://bobzilabs.com/privacy/ricoblast/) |
+| [`pocket-ricochet/privacy/`](https://bobzilabs.github.io/bobzi-labs-legal/pocket-ricochet/privacy/) | [Privacy Policy](https://bobzilabs.com/privacy/ricoblast/) |
+| [`ricoblast/account-deletion/`](https://bobzilabs.github.io/bobzi-labs-legal/ricoblast/account-deletion/) | [Account Deletion](https://bobzilabs.com/delete-account/ricoblast/) |
+| [`pocket-ricochet/account-deletion/`](https://bobzilabs.github.io/bobzi-labs-legal/pocket-ricochet/account-deletion/) | [Account Deletion](https://bobzilabs.com/delete-account/ricoblast/) |
 
-## Structure
+Each path retains its `index.html`, so explicit `/index.html` links also continue
+working. Redirects use an immediate HTML refresh (works without JavaScript),
+JavaScript `location.replace`, a canonical URL, and a visible clickable fallback.
+GitHub Pages serves these as static HTML redirects, not HTTP 301/308 responses.
+The [repository homepage](https://bobzilabs.github.io/bobzi-labs-legal/) remains a
+compatibility index linking to both official pages. Existing styles and assets
+are retained at their original paths. Historical fragment identifiers are not
+remapped to the new site's section headings; redirects open the official page.
 
-```text
-index.html                     legal homepage (lists every game)
-assets/style.css               shared styles (no external fonts, scripts or trackers)
-<game-slug>/privacy/           one privacy policy per game
-<game-slug>/account-deletion/  one account deletion page per game
+## Maintaining redirects
+
+Update the fixed destinations in `tools/sync_ricoblast_legacy.py`, then run:
+
+```sh
+python tools/sync_ricoblast_legacy.py
+python tools/sync_ricoblast_legacy.py --check
 ```
 
-**To add a game:**
-1. Copy the `ricoblast/` folder to a new game slug.
-2. Rewrite both pages for that game's actual data practices.
-3. Add a card for it on `index.html`.
+Before committing, validate every preserved path, its automatic redirect and
+clickable fallback, and confirm both official destinations return successfully.
+After pushing, verify the deployed GitHub Pages paths as well.
 
-**Rules:**
-- This repository holds only public static pages.
-- Never add game source code, configuration, credentials, keys or player data.
-
-Contact: bobziLabs@gmail.com
-
-## RicoBlast legacy URLs
-
-Edit the policy and deletion pages in `ricoblast/`. Run
-`python tools/sync_ricoblast_legacy.py` from the repository root to update both
-legacy pages at `pocket-ricochet/`. Run it with `--check` to verify the copies
-before committing. The legacy pages serve the same content without scripts or
-redirects and use the canonical RicoBlast styles and assets.
+This repository contains public static compatibility pages only. Never add game
+source, credentials, private configuration, signing keys or player data.
